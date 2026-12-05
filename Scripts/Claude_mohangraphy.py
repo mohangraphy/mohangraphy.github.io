@@ -2811,6 +2811,20 @@ footer {
 .story-cta-btn-ghost:hover { border-color: rgba(201,169,110,0.4); color: var(--gold); }
 
 /* ── END OF POST COMBINED CARD ── */
+/* "Recently added photos" prompt at the end of a story */
+.story-new-photos {
+  margin: clamp(28px,4vw,44px) 0 0;
+  padding: 18px 22px;
+  border: 1px solid rgba(201,169,110,0.35);
+  background: rgba(201,169,110,0.05);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 14px 20px; flex-wrap: wrap;
+}
+.story-new-photos-text {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gold); line-height: 1.7; flex: 1 1 220px;
+}
 .story-end-card {
   margin: 40px 0 0;
   border: 1px solid rgba(201,169,110,0.2);
@@ -3805,6 +3819,10 @@ footer {
                 + ('<div class="story-post-dates">' + dates + '</div>\n' if post.get("dates_visited") else '')
                 + '<div class="story-post-divider"></div>\n'
                 + '<div class="story-body">' + body_html + '</div>\n'
+                + '<div class="story-new-photos" style="display:none">'
+                  '<div class="story-new-photos-text"></div>'
+                  '<button class="story-end-gallery-btn" onclick="openNewPhotosFromStory()">Click here to see more photos &rarr;</button>'
+                  '</div>\n'
                 + '<div class="story-end-card">'
                   '<div class="story-end-comment">'
                   '<div class="story-end-title">Enjoyed this story?</div>'
@@ -4056,6 +4074,12 @@ NAV_PANELS.forEach(function(id){
 /* ── Recently Added: mark new photos + show banner ── */
 var NEW_DAYS = 14;
 
+/* Opens the same "Recently Added" page as the hero banner */
+function openNewPhotosFromStory(){
+  var b = document.getElementById('new-photos-banner');
+  if(b && b.click){ b.click(); }
+  else if(typeof showNewPhotos === 'function'){ showNewPhotos(); }
+}
 var _newPhotosMarked = false;
 function markNewPhotos(){
   if(_newPhotosMarked) return;
@@ -4080,6 +4104,17 @@ function markNewPhotos(){
         seenPaths[path] = true;
         uniqueCount++;
       }
+    }
+  });
+  /* Story pages: show the "recently added" prompt only when there is something new */
+  document.querySelectorAll('.story-new-photos').forEach(function(box){
+    var t = box.querySelector('.story-new-photos-text');
+    if(uniqueCount > 0){
+      if(t) t.textContent = uniqueCount + (uniqueCount === 1 ? ' new photo' : ' new photos')
+        + ' recently added to the Collections';
+      box.style.display = 'flex';
+    } else {
+      box.style.display = 'none';
     }
   });
   /* Always update the banner label with the correct message */

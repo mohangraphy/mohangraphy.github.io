@@ -176,6 +176,12 @@ NAV_PANELS.forEach(function(id){
 /* ── Recently Added: mark new photos + show banner ── */
 var NEW_DAYS = 14;
 
+/* Opens the same "Recently Added" page as the hero banner */
+function openNewPhotosFromStory(){
+  var b = document.getElementById('new-photos-banner');
+  if(b && b.click){ b.click(); }
+  else if(typeof showNewPhotos === 'function'){ showNewPhotos(); }
+}
 var _newPhotosMarked = false;
 function markNewPhotos(){
   if(_newPhotosMarked) return;
@@ -200,6 +206,17 @@ function markNewPhotos(){
         seenPaths[path] = true;
         uniqueCount++;
       }
+    }
+  });
+  /* Story pages: show the "recently added" prompt only when there is something new */
+  document.querySelectorAll('.story-new-photos').forEach(function(box){
+    var t = box.querySelector('.story-new-photos-text');
+    if(uniqueCount > 0){
+      if(t) t.textContent = uniqueCount + (uniqueCount === 1 ? ' new photo' : ' new photos')
+        + ' recently added to the Collections';
+      box.style.display = 'flex';
+    } else {
+      box.style.display = 'none';
     }
   });
   /* Always update the banner label with the correct message */
