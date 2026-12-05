@@ -615,6 +615,32 @@ function scrollToCollections(){
 /* ── Hero slideshow ── */
 (function(){
   var thumbs = window.MOHAN_CONFIG.heroThumbs;
+  /* Daily random set: same for every visitor on a given day (IST), new each day */
+  try {
+    var pool = window.MOHAN_CONFIG.heroPool || {};
+    var ist  = new Date(Date.now() + 19800000);
+    var seed = ist.getUTCFullYear()*10000 + (ist.getUTCMonth()+1)*100 + ist.getUTCDate();
+    var rnd  = function(){
+      seed = (seed + 0x6D2B79F5) | 0;
+      var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    var shuffle = function(a){
+      a = a.slice();
+      for (var i = a.length - 1; i > 0; i--){
+        var j = Math.floor(rnd() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a;
+    };
+    var lists = shuffle(Object.keys(pool)).map(function(k){ return shuffle(pool[k]); })
+                  .filter(function(l){ return l.length; });
+    var picked = [];
+    for (var n = 0; picked.length < 15 && lists.some(function(l){ return l.length > n; }); n++){
+      lists.forEach(function(l){ if (l.length > n && picked.length < 15) picked.push(l[n]); });
+    }
+    if (picked.length) thumbs = picked;
+  } catch(e) {}
   var hero   = document.getElementById('hero');
   if (!thumbs.length) return;
   var caption = hero.querySelector('.hero-caption');
