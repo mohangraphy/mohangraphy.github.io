@@ -1116,6 +1116,20 @@
       "lng": 76.9628,
       "uploaded": false,
       "state": "Tamil Nadu"
+    },
+    {
+      "name": "Jodhpur",
+      "lat": 26.2968,
+      "lng": 73.0351,
+      "uploaded": false,
+      "state": "Rajastan"
+    },
+    {
+      "name": "Jaisalmer",
+      "lat": 27.0264,
+      "lng": 70.7775,
+      "uploaded": false,
+      "state": "Rajasthan"
     }
   ],
   "world": [
