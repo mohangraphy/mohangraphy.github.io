@@ -1063,6 +1063,15 @@ header {
 }
 .slide.active { opacity: 1; }
 
+/* Phones & tablets: show the whole photo (portrait or landscape) instead of cropping it */
+@media (max-width: 1024px) {
+  .slide {
+    top: var(--hdr); bottom: 0; left: 0; right: 0;
+    width: 100%; height: calc(100% - var(--hdr));
+    object-fit: contain; object-position: center center;
+  }
+}
+
 /* Tagline sits over the photo */
 .hero-caption {
   position: relative; z-index: 2;
