@@ -1045,7 +1045,7 @@ function initVisits(){
       return supaRequest('POST','visits?on_conflict=id',{id:'total',count:next})
         .then(function(){
           var el=document.getElementById('visit-count');
-          if(el&&next>0) el.textContent=' \u00b7 '+next.toLocaleString()+' visits';
+          /* visitor count is recorded but never shown - only owner devices see it (owner branch above) */
         });
     }).catch(function(){});
 }

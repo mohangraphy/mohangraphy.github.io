@@ -4950,7 +4950,7 @@ function initVisits(){
       return supaRequest('POST','visits?on_conflict=id',{id:'total',count:next})
         .then(function(){
           var el=document.getElementById('visit-count');
-          if(el&&next>0) el.textContent=' \u00b7 '+next.toLocaleString()+' visits';
+          /* visitor count is recorded but never shown - only owner devices see it (owner branch above) */
         });
     }).catch(function(){});
 }
@@ -6535,7 +6535,7 @@ document.addEventListener('DOMContentLoaded', function(){
         '      </button>\n'
         '      <button class="img-modal-rq" onclick="openRqModal()">Request Quote</button>\n'
         '    </div>\n'
-        '    <div class="img-modal-copyright">&copy; N C Mohan &middot; All rights reserved</div>\n'
+        '    <div class="img-modal-copyright">&copy; ' + (lambda _y: '2026' if _y <= 2026 else '2026&ndash;' + str(_y))(__import__('datetime').date.today().year) + ' N C Mohan &middot; All rights reserved</div>\n'
         '  </div>\n'
         '</div>\n\n'
 
@@ -6725,7 +6725,7 @@ document.addEventListener('DOMContentLoaded', function(){
         '      </div>\n'
         '    </div>\n'
 
-        '    <div class="footer-copy">&copy; ' + photographer + ' &middot; All rights reserved &middot; Mohangraphy<span id="visit-count"></span></div>\n'
+        '    <div class="footer-copy">&copy; ' + (lambda _y: '2026' if _y <= 2026 else '2026&ndash;' + str(_y))(__import__('datetime').date.today().year) + ' ' + photographer + ' &middot; Mohangraphy &middot; All rights reserved<span id="visit-count"></span></div>\n'
         '  </div>\n'
         '</footer>\n\n'
 
